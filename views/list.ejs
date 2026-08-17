@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task List</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <%- include('navbar') %>
+
+    <div class="container">
+
+        <h1>Task List Page</h1>
+
+        <% if (result.length === 0) { %>
+
+            <div class="empty-message">
+                <h2>No Tasks Available</h2>
+                <p>Add a task first to see it here.</p>
+
+                <a href="/add" class="update-item">
+                    Add Task
+                </a>
+            </div>
+
+        <% } else { %>
+
+            <form action="/multi-delete" method="POST">
+
+                <button class="delete-item delete-selected" type="submit">
+                    Delete Selected Task
+                </button>
+
+                <ul class="task-list">
+
+                    <% for(let task = 0; task < result.length; task++) { %>
+
+                        <li class="task-item">
+
+                            <input
+                                type="checkbox"
+                                class="task-checkbox"
+                                name="selectedTask"
+                                value="<%= result[task]._id %>"
+                            >
+
+                            <div class="task-content">
+
+                                <div class="task-title">
+                                    <%= result[task].title %>
+                                </div>
+
+                                <div class="task-description">
+                                    <%= result[task].description %>
+                                </div>
+
+                            </div>
+
+                            <div class="task-actions">
+
+                                <a
+                                    href="/delete/<%= result[task]._id %>"
+                                    class="delete-item"
+                                >
+                                    Delete
+                                </a>
+
+                                <a
+                                    href="/update/<%= result[task]._id %>"
+                                    class="update-item"
+                                >
+                                    Update
+                                </a>
+
+                            </div>
+
+                        </li>
+
+                    <% } %>
+
+                </ul>
+
+            </form>
+
+        <% } %>
+
+    </div>
+
+</body>
+</html>
